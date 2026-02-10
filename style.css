@@ -1,0 +1,88 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #2b1055, #7597de);
+    color: #fff;
+    min-height: 100vh;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+header h1 {
+    font-size: 3rem;
+}
+
+header p {
+    opacity: 0.8;
+}
+
+/* Zodiac Section */
+.zodiac-section {
+    padding: 30px;
+    text-align: center;
+}
+
+.zodiac-section h2 {
+    margin-bottom: 20px;
+}
+
+.zodiac-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 15px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.zodiac {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 1.1rem;
+}
+
+.zodiac:hover {
+    background: #fff;
+    color: #2b1055;
+    transform: scale(1.08);
+}
+
+/* Result Section */
+.result-section {
+    background: rgba(0, 0, 0, 0.25);
+    margin: 40px auto;
+    max-width: 700px;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+#sign-name {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+#horoscope-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    opacity: 0.7;
+}
+
+

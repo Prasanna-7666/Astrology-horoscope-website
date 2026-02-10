@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AstroWorld | Daily Horoscope</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🔮 AstroWorld</h1>
+    <p>Your Daily Horoscope Guide</p>
+</header>
+
+<section class="zodiac-section">
+    <h2>Select Your Zodiac Sign</h2>
+
+    <div class="zodiac-grid">
+        <div class="zodiac" onclick="showHoroscope('Aries')">♈ Aries</div>
+        <div class="zodiac" onclick="showHoroscope('Taurus')">♉ Taurus</div>
+        <div class="zodiac" onclick="showHoroscope('Gemini')">♊ Gemini</div>
+        <div class="zodiac" onclick="showHoroscope('Cancer')">♋ Cancer</div>
+        <div class="zodiac" onclick="showHoroscope('Leo')">♌ Leo</div>
+        <div class="zodiac" onclick="showHoroscope('Virgo')">♍ Virgo</div>
+        <div class="zodiac" onclick="showHoroscope('Libra')">♎ Libra</div>
+        <div class="zodiac" onclick="showHoroscope('Scorpio')">♏ Scorpio</div>
+        <div class="zodiac" onclick="showHoroscope('Sagittarius')">♐ Sagittarius</div>
+        <div class="zodiac" onclick="showHoroscope('Capricorn')">♑ Capricorn</div>
+        <div class="zodiac" onclick="showHoroscope('Aquarius')">♒ Aquarius</div>
+        <div class="zodiac" onclick="showHoroscope('Pisces')">♓ Pisces</div>
+    </div>
+</section>
+
+<section class="result-section">
+    <h2 id="sign-name">Your Horoscope</h2>
+    <p id="horoscope-text">Select a zodiac sign to see today’s prediction.</p>
+</section>
+
+<footer>
+    <p>© 2026 AstroWorld | Designed by prasanna</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
