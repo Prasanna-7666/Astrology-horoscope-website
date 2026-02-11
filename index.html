@@ -1,45 +1,339 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
+
 <head>
     <meta charset="UTF-8">
-    <title>AstroWorld | Daily Horoscope</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AstroVerse - Professional Astrology & Horoscope Services</title>
+    <meta name="description"
+        content="Get daily horoscopes, tarot readings, and astrology predictions from professional astrologers.">
+    <meta name="keywords" content="Astrology, Horoscope, Zodiac, Tarot, Predictions">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
+
 <body>
 
-<header>
-    <h1>🔮 AstroWorld</h1>
-    <p>Your Daily Horoscope Guide</p>
-</header>
+    <!-- ==================== HEADER ==================== -->
+    <header>
+        <nav class="navbar navbar-expand-lg fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <i class="bi bi-stars"></i> AstroVerse
+                </a>
 
-<section class="zodiac-section">
-    <h2>Select Your Zodiac Sign</h2>
+                <!-- Theme Toggle (Mobile) -->
+                <button class="theme-toggle-btn d-lg-none me-2" id="theme-toggle-mobile">
+                    <i class="bi bi-moon"></i>
+                </button>
 
-    <div class="zodiac-grid">
-        <div class="zodiac" onclick="showHoroscope('Aries')">♈ Aries</div>
-        <div class="zodiac" onclick="showHoroscope('Taurus')">♉ Taurus</div>
-        <div class="zodiac" onclick="showHoroscope('Gemini')">♊ Gemini</div>
-        <div class="zodiac" onclick="showHoroscope('Cancer')">♋ Cancer</div>
-        <div class="zodiac" onclick="showHoroscope('Leo')">♌ Leo</div>
-        <div class="zodiac" onclick="showHoroscope('Virgo')">♍ Virgo</div>
-        <div class="zodiac" onclick="showHoroscope('Libra')">♎ Libra</div>
-        <div class="zodiac" onclick="showHoroscope('Scorpio')">♏ Scorpio</div>
-        <div class="zodiac" onclick="showHoroscope('Sagittarius')">♐ Sagittarius</div>
-        <div class="zodiac" onclick="showHoroscope('Capricorn')">♑ Capricorn</div>
-        <div class="zodiac" onclick="showHoroscope('Aquarius')">♒ Aquarius</div>
-        <div class="zodiac" onclick="showHoroscope('Pisces')">♓ Pisces</div>
-    </div>
-</section>
+                <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#offcanvasNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
 
-<section class="result-section">
-    <h2 id="sign-name">Your Horoscope</h2>
-    <p id="horoscope-text">Select a zodiac sign to see today’s prediction.</p>
-</section>
+                <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar">
+                    <div class="offcanvas-header">
+                        <h5 class="offcanvas-title">Menu</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                            <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                            <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                            <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                        </ul>
+                        <div class="d-flex align-items-center">
+                            <a href="login.html" class="btn btn-outline-primary me-2">Login</a>
+                            <a href="register.html" class="btn btn-primary">Register</a>
 
-<footer>
-    <p>© 2026 AstroWorld | Designed by prasanna</p>
-</footer>
+                            <!-- Theme Toggle (Desktop) -->
+                            <button class="theme-toggle-btn d-none d-lg-block" id="theme-toggle">
+                                <i class="bi bi-moon"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
 
-<script src="script.js"></script>
+    <!-- ==================== HERO SECTION ==================== -->
+    <main>
+        <section class="hero-section d-flex align-items-center">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 hero-content">
+                        <h1>Discover Your Destiny with AstroVerse</h1>
+                        <p>Unlock the secrets of the stars. Get precise daily horoscopes, tarot readings, and expert
+                            astrological guidance for your life's journey.</p>
+                        <div class="d-flex gap-3">
+                            <a href="services.html" class="btn btn-secondary btn-lg">Explore Services</a>
+                            <a href="contact.html" class="btn btn-outline-light btn-lg">Talk to Astrologer</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 text-center mt-5 mt-lg-0">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3074/3074061.png" alt="Astrology Hero"
+                            class="img-fluid" style="max-width: 400px; animation: float 6s ease-in-out infinite;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ZODIAC SELECTOR ==================== -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h5 class="text-primary fw-bold text-uppercase">Horoscope</h5>
+                    <h2 class="fw-bold">Choose Your Zodiac Sign</h2>
+                    <p class="text-muted">Select your sign to get your daily prediction instantly.</p>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Zodiac Grid -->
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="card zodiac-card">
+                            <i class="bi bi-fire zodiac-icon"></i>
+                            <h5>Aries</h5>
+                            <small class="text-muted">Mar 21 - Apr 19</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="card zodiac-card">
+                            <i class="bi bi-bullseye zodiac-icon"></i> <!-- Placeholder Icon -->
+                            <h5>Taurus</h5>
+                            <small class="text-muted">Apr 20 - May 20</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="card zodiac-card">
+                            <i class="bi bi-people zodiac-icon"></i>
+                            <h5>Gemini</h5>
+                            <small class="text-muted">May 21 - Jun 20</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="card zodiac-card">
+                            <i class="bi bi-moon zodiac-icon"></i>
+                            <h5>Cancer</h5>
+                            <small class="text-muted">Jun 21 - Jul 22</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="card zodiac-card">
+                            <i class="bi bi-sun zodiac-icon"></i>
+                            <h5>Leo</h5>
+                            <small class="text-muted">Jul 23 - Aug 22</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="card zodiac-card">
+                            <i class="bi bi-flower1 zodiac-icon"></i>
+                            <h5>Virgo</h5>
+                            <small class="text-muted">Aug 23 - Sep 22</small>
+                        </div>
+                    </div>
+
+                    <!-- 2nd Row -->
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="card zodiac-card">
+                            <i class="bi bi-justify zodiac-icon"></i>
+                            <h5>Libra</h5>
+                            <small class="text-muted">Sep 23 - Oct 22</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="card zodiac-card">
+                            <i class="bi bi-bug zodiac-icon"></i>
+                            <h5>Scorpio</h5>
+                            <small class="text-muted">Oct 23 - Nov 21</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="card zodiac-card">
+                            <i class="bi bi-arrow-up-right-circle zodiac-icon"></i>
+                            <h5>Sagittarius</h5>
+                            <small class="text-muted">Nov 22 - Dec 21</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="card zodiac-card">
+                            <i class="bi bi-caret-up-fill zodiac-icon"></i>
+                            <h5>Capricorn</h5>
+                            <small class="text-muted">Dec 22 - Jan 19</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="card zodiac-card">
+                            <i class="bi bi-droplet zodiac-icon"></i>
+                            <h5>Aquarius</h5>
+                            <small class="text-muted">Jan 20 - Feb 18</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="card zodiac-card">
+                            <i class="bi bi-tsunami zodiac-icon"></i>
+                            <h5>Pisces</h5>
+                            <small class="text-muted">Feb 19 - Mar 20</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SERVICES PREVIEW ==================== -->
+        <section class="section-padding bg-light">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h5 class="text-primary fw-bold">Our Services</h5>
+                    <h2 class="fw-bold">What We Offer</h2>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card h-100 p-4">
+                            <div class="mb-3 text-primary"><i class="bi bi-card-text fs-1"></i></div>
+                            <h4>Daily Horoscope</h4>
+                            <p class="text-muted">Get accurate daily predictions based on your zodiac sign and planetary
+                                positions.</p>
+                            <a href="service-details.html" class="btn btn-link px-0">Read More &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 p-4">
+                            <div class="mb-3 text-primary"><i class="bi bi-suit-heart fs-1"></i></div>
+                            <h4>Love Compatibility</h4>
+                            <p class="text-muted">Find out if you and your partner are written in the stars with our
+                                match analysis.</p>
+                            <a href="service-details.html" class="btn btn-link px-0">Read More &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 p-4">
+                            <div class="mb-3 text-primary"><i class="bi bi-gem fs-1"></i></div>
+                            <h4>Tarot Reading</h4>
+                            <p class="text-muted">Unlock hidden truths and future possibilities with our expert tarot
+                                card readings.</p>
+                            <a href="service-details.html" class="btn btn-link px-0">Read More &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-5">
+                    <a href="services.html" class="btn btn-primary">View All Services</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CTA SECTION ==================== -->
+        <section class="section-padding text-white" style="background-color: var(--primary);">
+            <div class="container text-center">
+                <h2 class="fw-bold mb-4">Ready to Know Your Future?</h2>
+                <p class="lead mb-4">Join thousands of users who have discovered their path with AstroVerse.</p>
+                <a href="register.html" class="btn btn-secondary btn-lg">Get Started Free</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <a href="index.html" class="navbar-brand text-white mb-3 d-block">
+                        <i class="bi bi-stars"></i> AstroVerse
+                    </a>
+                    <p class="text-muted">Your trusted guide to the stars. Professional astrology predictions, tarot
+                        readings, and spiritual guidance for a better life.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#"><i class="bi bi-facebook fs-5"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x fs-5"></i></a>
+                        <a href="#"><i class="bi bi-instagram fs-5"></i></a>
+                        <a href="#"><i class="bi bi-youtube fs-5"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <h5>Services</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="services.html">Horoscope</a></li>
+                        <li><a href="services.html">Tarot Reading</a></li>
+                        <li><a href="services.html">Love Match</a></li>
+                        <li><a href="services.html">Kundli</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <h5>Newsletter</h5>
+                    <p class="text-muted">Subscribe to get daily updates.</p>
+                    <form action="#" class="mb-3">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your Email">
+                            <button class="btn btn-secondary" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-md-6 text-md-start">
+                        <p class="mb-0">© 2026 AstroVerse. All rights reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <a href="#" class="d-inline me-3">Privacy Policy</a>
+                        <a href="#" class="d-inline">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="back-to-top" title="Go to top">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="assets/js/main.js"></script>
+
+    <style>
+        /* Simple Float Animation */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+    </style>
 </body>
+
 </html>

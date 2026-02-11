@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - AstroVerse</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar navbar-expand-lg fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="index.html"><i class="bi bi-stars"></i> AstroVerse</a>
+                <button class="theme-toggle-btn d-lg-none me-2" id="theme-toggle-mobile"><i
+                        class="bi bi-moon"></i></button>
+                <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#offcanvasNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="offcanvas offcanvas-end" id="offcanvasNavbar">
+                    <div class="offcanvas-header">
+                        <h5 class="offcanvas-title">Menu</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                            <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                            <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                        </ul>
+                        <div class="d-flex align-items-center">
+                            <a href="login.html" class="btn btn-outline-primary me-2">Login</a>
+                            <a href="register.html" class="btn btn-primary">Register</a>
+                            <button class="theme-toggle-btn d-none d-lg-block" id="theme-toggle"><i
+                                    class="bi bi-moon"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main style="margin-top: 80px;">
+
+        <section class="bg-light py-5 text-center">
+            <div class="container">
+                <h1 class="fw-bold">Pricing Plans</h1>
+                <p class="text-muted">Choose the perfect plan for your spiritual journey.</p>
+            </div>
+        </section>
+
+        <section class="section-padding">
+            <div class="container">
+                <div class="row g-4 justify-content-center">
+
+                    <!-- Basic Plan -->
+                    <div class="col-md-4">
+                        <div class="card h-100 p-4 text-center border-0 shadow-sm">
+                            <h4 class="fw-bold text-muted">Basic</h4>
+                            <h1 class="fw-bold my-4 display-4">$19<small class="fs-6 text-muted">/mo</small></h1>
+                            <ul class="list-unstyled mb-4 text-start mx-auto" style="max-width: 250px;">
+                                <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i> Daily Horoscope</li>
+                                <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i> 1 Tarot Reading/mo
+                                </li>
+                                <li class="mb-2 text-muted"><i class="bi bi-x-lg me-2"></i> Personal Consultation</li>
+                                <li class="mb-2 text-muted"><i class="bi bi-x-lg me-2"></i> Kundli Matching</li>
+                            </ul>
+                            <a href="register.html" class="btn btn-outline-primary w-100">Get Started</a>
+                        </div>
+                    </div>
+
+                    <!-- Pro Plan -->
+                    <div class="col-md-4">
+                        <div class="card h-100 p-4 text-center border-2 border-primary shadow position-relative">
+                            <span
+                                class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-secondary px-3 py-2">MOST
+                                POPULAR</span>
+                            <h4 class="fw-bold text-primary mt-3">Premium</h4>
+                            <h1 class="fw-bold my-4 display-4">$49<small class="fs-6 text-muted">/mo</small></h1>
+                            <ul class="list-unstyled mb-4 text-start mx-auto" style="max-width: 250px;">
+                                <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i> Detailed Horoscope
+                                </li>
+                                <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i> 5 Tarot Readings/mo
+                                </li>
+                                <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i> 1 Video Consultation
+                                </li>
+                                <li class="mb-2 text-muted"><i class="bi bi-x-lg me-2"></i> Kundli Matching</li>
+                            </ul>
+                            <a href="register.html" class="btn btn-primary w-100">Choose Premium</a>
+                        </div>
+                    </div>
+
+                    <!-- Ultimate Plan -->
+                    <div class="col-md-4">
+                        <div class="card h-100 p-4 text-center border-0 shadow-sm">
+                            <h4 class="fw-bold text-muted">Diamond</h4>
+                            <h1 class="fw-bold my-4 display-4">$99<small class="fs-6 text-muted">/mo</small></h1>
+                            <ul class="list-unstyled mb-4 text-start mx-auto" style="max-width: 250px;">
+                                <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i> Everything in Premium
+                                </li>
+                                <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i> Unlimited Questions
+                                </li>
+                                <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i> Priority Support</li>
+                                <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i> Detailed Life Report
+                                </li>
+                            </ul>
+                            <a href="register.html" class="btn btn-outline-primary w-100">Go Diamond</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <p class="text-muted mb-0">© 2026 AstroVerse</p>
+        </div>
+    </footer>
+
+    <button id="back-to-top" title="Go to top"><i class="bi bi-arrow-up"></i></button>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
