@@ -4,38 +4,48 @@
 ======================================================
 */
 
-document.addEventListener('DOMContentLoaded', function() {
-    
-    // 1. Theme Toggle Logic
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    const body = document.body;
-    const icon = themeToggleBtn.querySelector('i');
+document.addEventListener('DOMContentLoaded', function () {
 
-    // Check Local Storage
-    if (localStorage.getItem('theme') === 'dark') {
+    // 1. Theme Toggle Logic
+    const themeToggle = document.querySelectorAll('#theme-toggle, #theme-toggle-mobile');
+    const body = document.body;
+
+    // Check for saved theme preference
+    const currentTheme = localStorage.getItem('theme');
+    if (currentTheme === 'dark') {
         body.classList.add('dark-mode');
-        icon.classList.remove('bi-moon');
-        icon.classList.add('bi-sun');
+        themeToggle.forEach(btn => {
+            const icon = btn.querySelector('i');
+            if (icon) {
+                icon.classList.replace('bi-moon-fill', 'bi-sun-fill');
+            }
+        });
     }
 
-    themeToggleBtn.addEventListener('click', function() {
-        body.classList.toggle('dark-mode');
-        
-        if (body.classList.contains('dark-mode')) {
-            icon.classList.remove('bi-moon');
-            icon.classList.add('bi-sun');
-            localStorage.setItem('theme', 'dark');
-        } else {
-            icon.classList.remove('bi-sun');
-            icon.classList.add('bi-moon');
-            localStorage.setItem('theme', 'light');
-        }
+    themeToggle.forEach(btn => {
+        btn.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+
+            // Sync all toggle icons
+            themeToggle.forEach(toggleBtn => {
+                const icon = toggleBtn.querySelector('i');
+                if (icon) {
+                    if (isDark) {
+                        icon.classList.replace('bi-moon-fill', 'bi-sun-fill');
+                    } else {
+                        icon.classList.replace('bi-sun-fill', 'bi-moon-fill');
+                    }
+                }
+            });
+        });
     });
 
     // 2. Active Link Highlighting
     const currentLocation = window.location.href;
     const navLinks = document.querySelectorAll('.nav-link');
-    
+
     navLinks.forEach(link => {
         if (link.href === currentLocation) {
             link.classList.add('active');
@@ -45,7 +55,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // 3. Back To Top Button
     const backToTopBtn = document.getElementById('back-to-top');
 
-    window.addEventListener('scroll', function() {
+    window.addEventListener('scroll', function () {
         if (window.scrollY > 300) {
             backToTopBtn.classList.add('show');
         } else {
@@ -53,7 +63,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    backToTopBtn.addEventListener('click', function() {
+    backToTopBtn.addEventListener('click', function () {
         window.scrollTo({
             top: 0,
             behavior: 'smooth'

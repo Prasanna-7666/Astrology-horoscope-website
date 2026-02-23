@@ -224,23 +224,70 @@ a:hover {
     color: var(--secondary);
 }
 
+/* Dark Mode Overrides for Utility Classes */
+body.dark-mode .bg-light {
+    background-color: #1a1a1a !important;
+}
+
+body.dark-mode .bg-white {
+    background-color: var(--bg-dark) !important;
+}
+
+body.dark-mode .text-dark {
+    color: var(--text-light) !important;
+}
+
+body.dark-mode .card {
+    background-color: var(--card-dark);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Spiritual Tip Cards */
+.spiritual-tip-card {
+    background: linear-gradient(rgba(75, 0, 130, 0.05), rgba(75, 0, 130, 0.05));
+    transition: var(--transition);
+}
+
+.spiritual-tip-card.secondary {
+    background: linear-gradient(rgba(255, 152, 0, 0.05), rgba(255, 152, 0, 0.05));
+}
+
+body.dark-mode .spiritual-tip-card {
+    background: linear-gradient(rgba(75, 0, 130, 0.1), rgba(75, 0, 130, 0.1));
+}
+
+body.dark-mode .spiritual-tip-card.secondary {
+    background: linear-gradient(rgba(255, 152, 0, 0.1), rgba(255, 152, 0, 0.1));
+}
+
 /* ---------------------------------------------------
    6. FOOTER
 --------------------------------------------------- */
 footer {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    padding: 60px 0 20px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+body.dark-mode footer {
     background-color: var(--bg-dark);
     color: #fff;
-    padding: 60px 0 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 footer h5 {
-    color: var(--secondary);
+    color: var(--primary);
     margin-bottom: 20px;
-    font-weight: 600;
+    font-weight: 700;
+}
+
+body.dark-mode footer h5 {
+    color: var(--secondary);
 }
 
 footer a {
-    color: #adb5bd;
+    color: var(--text-muted);
     display: block;
     margin-bottom: 10px;
 }
@@ -250,11 +297,15 @@ footer a:hover {
 }
 
 .footer-bottom {
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
     padding-top: 20px;
     margin-top: 40px;
     text-align: center;
-    color: #adb5bd;
+    color: var(--text-muted);
+}
+
+body.dark-mode .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 /* Back to top */
@@ -294,7 +345,37 @@ footer a:hover {
 }
 
 /* ---------------------------------------------------
-   8. RESPONSIVE
+   8. TESTIMONIALS
+--------------------------------------------------- */
+.testimonial-card {
+    transition: var(--transition);
+    border-radius: 20px;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+.dark-mode .testimonial-card {
+    background-color: var(--card-dark);
+}
+
+.hover-lift {
+    transition: var(--transition);
+}
+
+.hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+.dark-mode .hover-lift {
+    background-color: var(--card-dark) !important;
+}
+
+/* ---------------------------------------------------
+   9. RESPONSIVE
 --------------------------------------------------- */
 @media (max-width: 768px) {
     .hero-content h1 {
